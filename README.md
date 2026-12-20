@@ -26,10 +26,6 @@
 
 <sub>順位は2026年12月時点。</sub>
 
-### <picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-grass-night.svg"><img src="assets/h-grass-day.svg" alt="この1年"></picture>
-
-<a href="https://github.com/alice3589?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/grass-night.svg"><img src="assets/grass-day.svg" width="832" alt="この1年のコントリビューションの図"></picture></a>
-
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/quote-night.svg"><img src="assets/quote-day.svg" alt="ずっとかなえたかった夢が貴方を縛っていないだろうか"></picture>
 </p>
