@@ -2,6 +2,7 @@
 
 見た目は https://alice3589.github.io/icon-portfolio/ に合わせている。
 GitHub の README では Web フォントも CSS も使えないので、文字はすべて図形(パス)に変換して SVG に入れる。
+草のカードだけは毎日変わるので tools/grass.py に分けてある。
 作品・記録・文章を変えるときは、下の WORKS / RECORDS / INTRO などを書きかえて実行する。
 必要なもの: pip install fonttools pillow
 """
@@ -264,20 +265,23 @@ def readme():
     L += [f'<a href="{u}">{pic(fn, t + "。" + "".join(d) + " " + g, CARD + GAP)}</a>' for fn, t, d, g, _, u in WORKS]
     L += ["", "### " + pic("h-rta", "NieR:Automata の RTA"), ""]
     L += [f'<a href="{u}">{pic(fn, f"{cat} {t}{f}、{rk}。{date}。{ua}", CARD + GAP)}</a>' for fn, rk, t, f, cat, date, u, ua in RECORDS]
-    L += ["", f"<sub>順位は{RECORDS_ASOF}時点。</sub>", "", '<p align="center">', "  " + pic("quote", "".join(QUOTE)), "</p>", ""]
+    L += ["", f"<sub>順位は{RECORDS_ASOF}時点。</sub>", "", "### " + pic("h-grass", "この1年"), "",
+          f'<a href="https://github.com/{NAME}?tab=repositories">{pic("grass", "この1年のコントリビューションの図", 832)}</a>', "", '<p align="center">', "  " + pic("quote", "".join(QUOTE)), "</p>", ""]
     (ROOT / "README.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
 
 
-OUT.mkdir(exist_ok=True)
-for m, c in MODES.items():
-    hero(m, c)
-for b in BUTTONS:
-    button(*b)
-heading("h-works", "作品")
-heading("h-rta", "NieR:Automata の RTA")
-for i, w in enumerate(WORKS):
-    work(i, *w)
-for i, r in enumerate(RECORDS):
-    record(i, *r)
-quote()
-readme()
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    for m, c in MODES.items():
+        hero(m, c)
+    for b in BUTTONS:
+        button(*b)
+    heading("h-works", "作品")
+    heading("h-rta", "NieR:Automata の RTA")
+    heading("h-grass", "この1年")
+    for i, w in enumerate(WORKS):
+        work(i, *w)
+    for i, r in enumerate(RECORDS):
+        record(i, *r)
+    quote()
+    readme()
